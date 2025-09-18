@@ -1,0 +1,67 @@
+<div class="payment-page">
+  <!-- Show during payment in progress -->
+  <ng-container *ngIf="!showModal">
+    <h2 class="text-center">💳 Your payment is in progress...</h2>
+
+    <!-- Car Animation -->
+    <div class="carAnimation">
+      <div class="dollar-sign">$</div>
+      <div class="road"></div>
+      <div class="car">
+        <div class="colour"></div>
+        <div class="windows"></div>
+        <div class="leftWheel"><div class="wheel"></div></div>
+        <div class="rightWheel"><div class="wheel"></div></div>
+      </div>
+      <div class="clouds"></div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+    </div>
+  </ng-container>
+
+  <!-- Show after payment success -->
+  <ng-container *ngIf="showModal">
+    <h2 class="text-center text-success">✅ PAYMENT COMPLETE</h2>
+    <p class="text-center">Redirecting in {{ countdown }} seconds...</p>
+  </ng-container>
+</div>
+
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white text-center rounded-4">
+      <div class="modal-body py-4">
+        ✅ Order placed successfully! Redirecting in {{ countdown }}s...
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-danger">❌ Order Failed</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body">
+        {{ errorMessage }}
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button
+          type="button"
+          class="btn btn-outline-light"
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="container py-3">
+  <h2 class="text-center my-4">Delivery</h2>
+  <div *ngIf="isLoading" class="text-center text-muted">
+    Loading deliveries...
+  </div>
+
+  <div
+    *ngIf="!isLoading && deliveries.length === 0"
+    class="text-center text-muted"
+  >
+    No pending deliveries.
+  </div>
+
+  <div class="d-flex flex-column gap-4">
+    <!-- FIX: Ensure everything is inside this loop -->
+    <div *ngFor="let group of deliveries">
+      <div class="card shadow p-3">
+        <h5>🧑 Customer: {{ group.customerId }}</h5>
+
+        <!-- Delivery location -->
+        <div class="mb-2">
+          <strong>📦 Delivery Address:</strong><br />
+          {{ group.deliveryLocation?.name }}<br />
+          <span *ngIf="group.deliveryLocation?.apartment">
+            {{ group.deliveryLocation?.apartment }},
+          </span>
+          {{ group.deliveryLocation?.street }},
+
+          {{ group.deliveryLocation?.city }},
+          {{ group.deliveryLocation?.state }} - {{ group.deliveryLocation?.zip
+          }}<br />
+          📞 {{ group.deliveryLocation?.phone }}<br />
+          <span *ngIf="group.deliveryLocation?.deliveryInstructions">
+            📝 Instructions: {{ group.deliveryLocation?.deliveryInstructions }}
+          </span>
+        </div>
+
+        <ul class="list-group list-group-flush mb-2">
+          <li class="list-group-item" *ngFor="let item of group.items">
+            🍱 {{ item.foodName }} – {{ item.quantity }}
+            <br />
+            <small class="text-muted" *ngIf="item.specialInstructions">
+              Note: {{ item.specialInstructions }}
+            </small>
+          </li>
+        </ul>
+
+        <button
+          class="btn btn-success w-100"
+          (click)="markAsDelivered(group.groupId)"
+        >
+          ✅ SEND TO DELIVER
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

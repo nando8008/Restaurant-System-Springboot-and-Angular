@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  background-color: #101010;
+  min-height: 100vh;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  color: #f8f5f2;
+}
+
+
+.title-text {
+  color: #c2b280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 2rem;
+}
+
+/* Let menu and cart inherit transparency without conflicting backgrounds */
+app-menu,
+app-cart {
+  background: transparent;
+}
+@media (max-width: 768px) {
+  .title-text {
+    font-size: 1.5rem;
+  }
+
+  :host {
+    padding: 1rem;
+  }
+}
+app-cart {
+  position: sticky;
+  top: 2rem;
+  padding: 0;
+}
+app-menu{
+    padding: 0;
+    padding-right: 10px;
+}
+::ng-deep app-cart h2.pt-4 {
+  padding-top: 5px !important;
+  font-size: 1.5 rem;
+}
+::ng-deep app-cart .d-flex.justify-content-between {
+  justify-content: flex-end !important;
+}
+.col-lg-4,.col-lg-8{
+    padding: 0;
+}

@@ -1,0 +1,15 @@
+.card {
+  border-left: 6px solid #17a2b8;
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: scale(1.02);
+}
+
+h5 {
+  font-weight: bold;
+}
+
+button {
+  font-weight: bold;
+}

@@ -1,0 +1,37 @@
+.container{
+    align-items: center;
+    justify-content: center;
+}
+.card {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  border: none;
+  min-height: 150px;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+
+.table-available {
+  background-color: #28a745;
+  color: white;
+}
+
+.table-occupied {
+  background-color: #ffc107;
+  color: black;
+}
+
+.table-attention {
+  background-color: #dc3545;
+  color: white;
+}
+.btn-sm {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.table-reserved {
+  background-color: #c0c0c0;
+  color: #0c5460;
+}

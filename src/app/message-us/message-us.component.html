@@ -1,0 +1,56 @@
+<div
+  class="container d-flex justify-content-center align-items-center min-vh-100"
+>
+  <div class="card p-4 shadow-lg custom-card w-100" style="max-width: 600px">
+    <h3 class="text-center mb-4 gold-text">📩 Contact Us</h3>
+
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label gold-text">Name</label>
+        <input
+          formControlName="name"
+          type="text"
+          class="form-control custom-input"
+          placeholder="Enter your name"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label gold-text">Email</label>
+        <input
+          formControlName="email"
+          type="email"
+          class="form-control custom-input"
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label gold-text">Message</label>
+        <textarea
+          formControlName="message"
+          rows="5"
+          class="form-control custom-input"
+          placeholder="Type your message here..."
+        ></textarea>
+      </div>
+
+      <button
+        class="btn custom-gold-btn w-100"
+        type="submit"
+        [disabled]="contactForm.invalid"
+      >
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+<div
+  *ngIf="showSuccessAlert"
+  class="alert alert-success alert-dismissible fade show custom-alert position-fixed top-0 start-50 translate-middle-x mt-3 z-3"
+  role="alert"
+  style="width: fit-content"
+>
+  ✅ Message sent! We will get back to you soon.
+</div>

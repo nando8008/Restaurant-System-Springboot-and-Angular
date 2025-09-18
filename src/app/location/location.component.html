@@ -1,0 +1,209 @@
+<div class="location-wrapper">
+  <div class="container location-page p-4 shadow rounded-4 my-4">
+    <div class="row">
+      <!-- Left Side: Form -->
+      <div class="col-md-8">
+        <h2 class="text-center mb-4 text-white">🚚 Delivery Details</h2>
+        <form #locationForm="ngForm" (ngSubmit)="submitLocation(locationForm)">
+          <div class="row g-3">
+            <!-- Name -->
+            <div class="col-md-6">
+              <label class="form-label text-white">Name</label>
+              <input
+                type="text"
+                class="form-control form-control-sm dark-input"
+                required
+                [(ngModel)]="location.name"
+                name="name"
+                #name="ngModel"
+              />
+              <div
+                *ngIf="name.invalid && name.touched"
+                class="text-danger small"
+              >
+                Name is required.
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-6">
+              <label class="form-label text-white">Phone Number</label>
+              <input
+                type="tel"
+                class="form-control form-control-sm dark-input"
+                required
+                [(ngModel)]="location.phone"
+                name="phone"
+                #phone="ngModel"
+              />
+              <div
+                *ngIf="phone.invalid && phone.touched"
+                class="text-danger small"
+              >
+                Phone number is required.
+              </div>
+            </div>
+
+            <!-- Street Address -->
+            <div class="col-12">
+              <label class="form-label text-white">Street Address</label>
+              <input
+                type="text"
+                class="form-control form-control-sm dark-input"
+                required
+                [(ngModel)]="location.street"
+                name="street"
+                #street="ngModel"
+              />
+              <div
+                *ngIf="street.invalid && street.touched"
+                class="text-danger small"
+              >
+                Street address is required.
+              </div>
+            </div>
+
+            <!-- Apartment -->
+            <div class="col-12">
+              <label class="form-label text-white"
+                >Apartment / Unit / Suite</label
+              >
+              <input
+                type="text"
+                class="form-control form-control-sm dark-input"
+                required
+                [(ngModel)]="location.apartment"
+                name="apartment"
+                #aparetment="ngModel"
+              />
+            </div>
+
+            <!-- City -->
+            <div class="col-md-4">
+              <label class="form-label text-white">City / Town</label>
+              <input
+                type="text"
+                class="form-control form-control-sm dark-input"
+                required
+                [(ngModel)]="location.city"
+                name="city"
+                #city="ngModel"
+              />
+              <div
+                *ngIf="city.invalid && city.touched"
+                class="text-danger small"
+              >
+                City is required.
+              </div>
+            </div>
+
+            <!-- State -->
+            <div class="col-md-4">
+              <label class="form-label text-white"
+                >State / Province / Region</label
+              >
+              <input
+                type="text"
+                class="form-control form-control-sm dark-input"
+                required
+                [(ngModel)]="location.state"
+                name="state"
+                #state="ngModel"
+              />
+              <div
+                *ngIf="state.invalid && state.touched"
+                class="text-danger small"
+              >
+                State is required.
+              </div>
+            </div>
+
+            <!-- ZIP -->
+            <div class="col-md-4">
+              <label class="form-label text-white">ZIP / Postal Code</label>
+              <input
+                type="text"
+                class="form-control form-control-sm dark-input"
+                required
+                [(ngModel)]="location.zip"
+                name="zip"
+                #zip="ngModel"
+                pattern="^[0-9]{6}$"
+              />
+              <div *ngIf="zip.invalid && zip.touched" class="text-danger small">
+                ZIP code must be exactly 6 digits.
+              </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="col-12">
+              <label class="form-label text-white">Delivery Instructions</label>
+              <textarea
+                class="form-control form-control-sm dark-input"
+                rows="2"
+                [(ngModel)]="location.deliveryInstructions"
+                name="deliveryInstructions"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button
+              class="btn btn-gold px-4"
+              type="submit"
+              [disabled]="!locationForm.form.valid"
+            >
+              Continue to Payment
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Side: Summary -->
+      <div class="col-md-4">
+        <div class="card dark-card p-4 sticky-top" style="top: 100px">
+          <h4 class="text-center mb-3">🧾 Total Payable</h4>
+          <h2 class="text-center text-gold">
+            ₹{{ totalPrice | number : "1.2-2" }}
+          </h2>
+
+          <div class="text-center mt-2">
+            <button
+              class="btn btn-gold"
+              data-bs-toggle="modal"
+              data-bs-target="#cartBreakdownModal"
+            >
+              View Breakdown
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div
+    class="modal fade"
+    id="cartBreakdownModal"
+    tabindex="-1"
+    aria-labelledby="cartBreakdownLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content dark-card">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartBreakdownLabel">🛒 Your Cart</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <app-cart (getTotalFromChild)="updateTotal($event)"></app-cart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

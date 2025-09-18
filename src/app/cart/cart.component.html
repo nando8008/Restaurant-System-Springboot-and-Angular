@@ -1,0 +1,147 @@
+<div class="container cart-page">
+  <h2 class="mb-4 text-center pt-4">🧾 Your Cart</h2>
+
+  <!-- Empty Cart View -->
+  <div
+    *ngIf="cartItems.length === 0"
+    class="text-center empty-color text-muted mt-5 pb-1"
+  >
+    <h4>Your cart is hungry 🍽️</h4>
+    <p>Add something tasty to feed it!</p>
+  </div>
+
+  <!-- Cart Table -->
+  <div *ngIf="cartItems.length > 0" class="table-wrapper">
+    <div class="table-responsive">
+      <table class="table table-dark align-middle w-100 rounded-table">
+        <thead class="table-secondary text-dark">
+          <tr>
+            <th class="d-none d-sm-table-cell">#</th>
+            <th>Item & Instructions</th>
+            <th>Qty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="
+              let item of cartItems;
+              let i = index;
+              trackBy: trackByFoodId
+            "
+          >
+            <td class="d-none d-sm-table-cell">{{ i + 1 }}</td>
+            <td>
+              <div class="fw-semibold">{{ item.foodName }}</div>
+              <textarea
+                class="form-control form-control-sm mt-2"
+                [(ngModel)]="item.specialInstructions"
+                (ngModelChange)="updateSpecialInstructions(item, $event)"
+                placeholder="e.g. Less spicy"
+              ></textarea>
+            </td>
+            <td>
+              <div
+                class="d-flex align-items-center justify-content-center gap-2 flex-nowrap"
+              >
+                <button
+                  class="btn btn-outline-light btn-sm px-2 py-0"
+                  (click)="decreaseQty(item)"
+                >
+                  −
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button
+                  class="btn btn-outline-light btn-sm px-2 py-0"
+                  (click)="increaseQty(item)"
+                >
+                  +
+                </button>
+              </div>
+            </td>
+            <td>₹{{ item.unitPrice * item.quantity }}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <!-- For md & above -->
+          <tr class="d-none d-sm-table-row">
+            <td colspan="3" class="text-end fw-bold">Subtotal:</td>
+            <td class="fw-bold">₹{{ getTotal() }}</td>
+          </tr>
+          <tr class="d-none d-sm-table-row" *ngIf="isCartRoute()">
+            <td colspan="3" class="text-end">Tax (12%):</td>
+            <td>₹{{ getTax() }}</td>
+          </tr>
+          <tr
+            class="d-none d-sm-table-row"
+            *ngIf="getDiscount() > 0 && isCartRoute()"
+          >
+            <td colspan="3" class="text-end text-success">Discount:</td>
+            <td class="text-success">− ₹{{ getDiscount() }}</td>
+          </tr>
+
+          <!-- Grand Total Row -->
+          <tr class="d-none d-sm-table-row align-middle" *ngIf="isCartRoute()">
+            <td colspan="2"></td>
+            <td class="text-end fw-bold">Grand Total:</td>
+            <td class="fw-bold text-success">₹{{ getGrandTotal() }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div
+      class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2 pb-1"
+    >
+      <!-- Left side: Coupon Button and Fields -->
+      <div
+        class="d-flex align-items-center gap-2 flex-wrap"
+        *ngIf="isCartRoute()"
+      >
+        <button
+          class="btn btn-outline-warning btn-sm"
+          style="width: 160px"
+          (click)="showCouponInput = !showCouponInput"
+        >
+          {{ showCouponInput ? "Hide Coupon" : "Coupon Code?" }}
+        </button>
+
+        <input
+          type="text"
+          class="form-control form-control-sm coupon-input"
+          [(ngModel)]="couponCode"
+          placeholder="Enter coupon code"
+          style="max-width: 180px"
+          [style.visibility]="showCouponInput ? 'visible' : 'hidden'"
+        />
+
+        <button
+          class="btn btn-sm btn-primary apply-btn"
+          (click)="applyCoupon()"
+          [style.visibility]="showCouponInput ? 'visible' : 'hidden'"
+        >
+          Apply
+        </button>
+
+        <div
+          class="text-white"
+          [style.visibility]="
+            showCouponInput && couponMessage ? 'visible' : 'hidden'
+          "
+        >
+          {{ couponMessage || " " }}
+        </div>
+      </div>
+
+      <!-- Right side: Cart action buttons -->
+      <div class="d-flex gap-2" *ngIf="!isLocationRoute()">
+        <button class="btn btn-outline-danger" (click)="clearCart()">
+          Clear Cart
+        </button>
+        <button class="btn btn-success" (click)="proceedToNext()">
+          {{ isCartRoute() ? "Location & Payment" : "Proceed to Checkout" }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

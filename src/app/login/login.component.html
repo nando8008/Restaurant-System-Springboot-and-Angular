@@ -1,0 +1,103 @@
+<div class="login-container">
+  <div class="login-card w-100">
+    <div class="title d-flex mb-3">
+      <div
+        class="title-element-login p-2 text-center w-50"
+        [ngClass]="{
+          'bg-light text-dark': isLoginMode,
+          'bg-dark text-gold': !isLoginMode
+        }"
+        style="cursor: pointer"
+        (click)="toggleMode(true)"
+      >
+        Login
+      </div>
+      <div
+        class="title-element-register p-2 text-center w-50"
+        [ngClass]="{
+          'bg-light text-dark': !isLoginMode,
+          'bg-dark text-gold': isLoginMode
+        }"
+        style="cursor: pointer"
+        (click)="toggleMode(false)"
+      >
+        Register
+      </div>
+    </div>
+
+    <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+      <div *ngIf="!isLoginMode" class="mb-3">
+        <label for="name" class="form-label gold-text">Name</label>
+        <input
+          id="name"
+          formControlName="name"
+          class="form-control custom-input"
+        />
+      </div>
+
+      <div class="mb-3" *ngIf="!isLoginMode">
+        <label for="email" class="form-label gold-text">Email</label>
+        <input
+          id="email"
+          formControlName="email"
+          class="form-control custom-input"
+        />
+      </div>
+
+      <div class="mb-3" *ngIf="!isLoginMode">
+        <label for="phone" class="form-label gold-text">Phone</label>
+        <input
+          id="phone"
+          formControlName="phone"
+          class="form-control custom-input"
+        />
+      </div>
+
+      <div class="mb-3" *ngIf="isLoginMode">
+        <label for="username" class="form-label gold-text"
+          >Username / Email</label
+        >
+        <input
+          id="username"
+          formControlName="username"
+          class="form-control custom-input"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label gold-text">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          class="form-control custom-input"
+        />
+      </div>
+
+      <div class="mb-3" *ngIf="!isLoginMode">
+        <label for="confirmPassword" class="form-label gold-text"
+          >Confirm Password</label
+        >
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          class="form-control custom-input"
+        />
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger text-center mt-2">
+        {{ error }}
+      </div>
+
+      <div *ngIf="loading" class="text-center my-3">
+        <div class="spinner-border text-warning"></div>
+        <p class="gold-text">Processing...</p>
+      </div>
+
+      <button class="btn custom-gold-btn w-100" type="submit">
+        {{ isLoginMode ? "Login" : "Register" }}
+      </button>
+    </form>
+  </div>
+</div>

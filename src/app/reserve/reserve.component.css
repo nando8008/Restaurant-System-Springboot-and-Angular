@@ -1,0 +1,31 @@
+:host{
+  display: block;
+  min-height: 100vh;
+  background-image: url('/homebg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem;
+  color: #f8f5f200;
+    
+}
+
+.custom-gold-btn {
+  background-color: #c2b280;
+  color: #1e1e1e;
+  font-weight: bold;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+.custom-gold-btn:hover {
+  background-color: #d3af37;
+  color: white;
+}
+
+.bg-dark{
+    background-color: rgba(0,0,0,0.8) !important;
+    border-radius: 20px;
+}

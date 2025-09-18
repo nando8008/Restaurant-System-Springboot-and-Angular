@@ -1,0 +1,81 @@
+<div class="container py-4">
+  <h2 class="text-center">🧾 Bill</h2>
+
+  <!-- Controls -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-4">
+      <input
+        [(ngModel)]="discountCode"
+        class="form-control"
+        placeholder="Enter discount code"
+      />
+    </div>
+    <div
+      class="col-md-4 d-flex align-items-center gap-2 justify-content-center"
+    >
+      <input
+        type="checkbox"
+        [(ngModel)]="applyServiceCharge"
+        id="svc"
+        class="form-check-input"
+      />
+      <label for="svc" class="form-check-label">Include Service Charge</label>
+    </div>
+    <div class="col-md-2">
+      <button
+        class="btn btn-primary w-100"
+        (click)="applyChangesAndRegenerate()"
+        [disabled]="loading"
+      >
+        ♻️ Update Bill
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading spinner for bill generation -->
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Generating your bill...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger text-center">
+    {{ error }}
+  </div>
+
+  <!-- PDF Preview -->
+  <div *ngIf="!loading && !error && pdfUrl">
+    <iframe
+      [src]="pdfUrl"
+      width="100%"
+      height="600px"
+      style="border: 1px solid #ccc"
+    ></iframe>
+  </div>
+
+  <!-- Pay Button -->
+  <div
+    *ngIf="!loading && !error && pdfUrl && !paying && !paymentSuccess"
+    class="text-center mt-4"
+  >
+    <button class="btn btn-success btn-lg" (click)="pay()" [disabled]="paying">
+      💳 Pay
+    </button>
+  </div>
+
+  <!-- Spinner for Payment -->
+  <div *ngIf="paying" class="text-center mt-4">
+    <div class="spinner-border text-success" role="status"></div>
+    <p class="mt-2">Processing payment... Please wait ⏳</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="paymentSuccess" class="alert alert-success text-center mt-4">
+    ✅ Payment successful! Table is now available. Redirecting...
+  </div>
+
+  <!-- Payment Error -->
+  <div *ngIf="paymentError" class="alert alert-danger text-center mt-3">
+    ❌ {{ paymentError }}
+  </div>
+</div>

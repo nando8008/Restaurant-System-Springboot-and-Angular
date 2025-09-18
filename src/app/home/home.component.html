@@ -15,8 +15,20 @@
           </p>
 
           <div class="d-flex flex-wrap gap-3 mt-4">
+<<<<<<< HEAD
             <button class="btn custom-outline-btn">Login</button>
             <button class="btn custom-gold-btn">Order Now</button>
+=======
+            <button
+              class="btn custom-outline-btn"
+              (click)="handleLoginLogout()"
+            >
+              {{ isLoggedIn ? "Logout" : "Login" }}
+            </button>
+            <button class="btn custom-gold-btn" (click)="orderNowPage()">
+              Order Now
+            </button>
+>>>>>>> master
           </div>
         </div>
       </div>
@@ -36,7 +48,11 @@
                 Discover our curated selection of dishes crafted by master chefs
                 using the finest ingredients.
               </p>
+<<<<<<< HEAD
               <a routerLink="/home" class="btn custom-gold-btn mt-2"
+=======
+              <a routerLink="/menu" class="btn custom-gold-btn mt-2"
+>>>>>>> master
                 >View Menu</a
               >
             </div>
@@ -52,7 +68,11 @@
                 Secure your spot in our elegant dining room. Reservations are
                 quick and easy.
               </p>
+<<<<<<< HEAD
               <a href="#reservations" class="btn custom-gold-btn mt-2"
+=======
+              <a routerLink="/reserve" class="btn custom-gold-btn mt-2"
+>>>>>>> master
                 >Book Now</a
               >
             </div>
@@ -67,7 +87,11 @@
               <p class="card-text">
                 Have questions or special requests? We're just a message away.
               </p>
+<<<<<<< HEAD
               <a href="#contact" class="btn custom-gold-btn mt-2"
+=======
+              <a routerLink="/messageUs" class="btn custom-gold-btn mt-2"
+>>>>>>> master
                 >Get in Touch</a
               >
             </div>

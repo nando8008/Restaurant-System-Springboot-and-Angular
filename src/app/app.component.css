@@ -19,7 +19,10 @@ app-root {
 /* Main content area grows to fill space */
 .page-content {
   flex: 1;
+<<<<<<< HEAD
   background-color: #f8f5f2;
+=======
+>>>>>>> master
 }
 
 /* Footer styling */

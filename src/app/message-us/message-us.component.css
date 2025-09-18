@@ -1,0 +1,52 @@
+:host{
+  display: block;
+  min-height: 100vh;
+  background-image: url('/homebg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem;
+  color: #f8f5f200;
+    
+}
+::placeholder {
+  color: #646464 !important;
+  opacity: 1; 
+}
+.custom-card {
+  background-color: rgba(0, 0, 0, 0.9);
+  color: #f8f5f2;
+  border-radius: 1rem;
+}
+
+.gold-text {
+  color: #c2b280;
+}
+
+.custom-gold-btn {
+  background-color: #c2b280;
+  color: #1e1e1e;
+  font-weight: bold;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+.custom-gold-btn:hover {
+  background-color: #d3af37;
+  color: #ffffff;
+}
+
+.custom-input {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f8f5f2;
+  border: 1px solid #444;
+}
+
+.custom-input:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f8f5f2;
+  border-color: #c2b280;
+  box-shadow: none;
+}

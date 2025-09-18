@@ -1,0 +1,70 @@
+<div class="container py-3">
+  <div class="d-flex justify-content-end mb-3 gap-3">
+    <button
+      class="btn btn-outline-secondary position-relative"
+      (click)="goToServe()"
+    >
+      🍽️ Serve
+      <span
+        *ngIf="readyCount > 0"
+        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+      >
+        {{ readyCount }}
+      </span>
+    </button>
+    <button
+      class="btn btn-outline-secondary position-relative"
+      (click)="goToDeliveries()"
+    >
+      📦 Deliver
+      <span
+        *ngIf="deliveryCount > 0"
+        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary"
+      >
+        {{ deliveryCount }}
+      </span>
+    </button>
+    <button class="btn btn-outline-danger" (click)="logout()">🚪 Logout</button>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+    <div *ngFor="let table of tables" class="col">
+      <div
+        class="card text-center shadow rounded-4 p-3"
+        [ngClass]="{
+          'table-available': table.status === 'AVAILABLE',
+          'table-occupied': table.status === 'OCCUPIED',
+          'table-attention': table.status === 'NEEDS_ATTENTION',
+          'table-reserved': table.status === 'RESERVED'
+        }"
+      >
+        <h4>
+          {{
+            table.tableNumber === 100
+              ? "TakeAwayTable"
+              : "Table " + table.tableNumber
+          }}
+        </h4>
+        <p *ngIf="table.tableNumber !== 100">Status: {{ table.status }}</p>
+        <p *ngIf="table.tableNumber !== 100">Capacity: {{ table.capacity }}</p>
+        <button
+          *ngIf="table.status == 'OCCUPIED' || table.tableNumber === 100"
+          class="btn btn-outline-dark mt-2"
+          (click)="takeOrder(table, $event)"
+        >
+          📝 Take Order
+        </button>
+        <select
+          *ngIf="table.tableNumber !== 100"
+          class="form-select mt-2"
+          [ngModel]="table.status"
+          (ngModelChange)="onStatusSelect(table, $event)"
+        >
+          <option value="AVAILABLE">✅ Available</option>
+          <option value="OCCUPIED">🍽️ Occupied</option>
+          <option value="NEEDS_ATTENTION">⚠️ Needs Attention</option>
+          <option value="RESERVED">📌 Reserved</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>

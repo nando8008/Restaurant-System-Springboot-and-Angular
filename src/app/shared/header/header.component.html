@@ -42,19 +42,109 @@
             >
           </li>
           <li class="nav-item">
+<<<<<<< HEAD
             <a href="#reservations" class="nav-link px-3">Reservations</a>
           </li>
           <li class="nav-item">
             <a href="#contact" class="nav-link px-3">Contact</a>
+=======
+            <a
+              routerLink="/reserve"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              class="nav-link px-3"
+              >Reservation</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              routerLink="/messageUs"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              class="nav-link px-3"
+              >Contact</a
+            >
+>>>>>>> master
           </li>
         </ul>
 
         <!-- Buttons -->
         <div class="d-flex">
+<<<<<<< HEAD
           <button type="button" class="btn custom-outline-btn me-2">
             Login
           </button>
           <button type="button" class="btn custom-gold-btn">Order Now</button>
+=======
+          <button
+            *ngIf="!isLoggedIn"
+            type="button"
+            class="btn custom-outline-btn me-2"
+            (click)="handleLoginLogout()"
+          >
+            Login
+          </button>
+
+          <!-- If logged in, show customer icon dropdown -->
+          <div *ngIf="isLoggedIn" class="dropdown me-2">
+            <button
+              class="btn custom-outline-btn"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="#ffffff"
+                stroke="#ffffff"
+                width="20"
+                height="20"
+                style="transform: translateY(-2px)"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></g>
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    d="m 8 1 c -1.65625 0 -3 1.34375 -3 3 s 1.34375 3 3 3 s 3 -1.34375 3 -3 s -1.34375 -3 -3 -3 z m -1.5 7 c -2.492188 0 -4.5 2.007812 -4.5 4.5 v 0.5 c 0 1.109375 0.890625 2 2 2 h 8 c 1.109375 0 2 -0.890625 2 -2 v -0.5 c 0 -2.492188 -2.007812 -4.5 -4.5 -4.5 z m 0 0"
+                    fill="#ffffff"
+                  ></path>
+                </g>
+              </svg>
+            </button>
+            <ul
+              class="dropdown-menu dropdown-menu-end bg-dark text-light shadow"
+            >
+              <li>
+                <a
+                  class="dropdown-item text-light"
+                  (click)="navigateToHistory()"
+                  >🧾 Order History</a
+                >
+              </li>
+              <li><hr class="dropdown-divider text-light" /></li>
+              <li>
+                <a
+                  class="dropdown-item text-danger"
+                  (click)="handleLoginLogout()"
+                  >🚪 Logout</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            class="btn custom-gold-btn"
+            (click)="orderNowPage()"
+          >
+            Order Now
+          </button>
+>>>>>>> master
         </div>
       </div>
     </nav>

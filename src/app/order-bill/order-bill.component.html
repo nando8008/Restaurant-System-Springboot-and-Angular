@@ -1,0 +1,21 @@
+<div class="container py-4">
+  <h2 class="text-center mb-4">🧾 Order Bill - #{{ orderId }}</h2>
+
+  <div *ngIf="isLoading" class="text-center text-muted">Loading PDF...</div>
+
+  <div *ngIf="hasError" class="text-danger text-center">
+    ❌ Failed to load bill. Please try again later.
+  </div>
+
+  <div
+    *ngIf="pdfUrl && !isLoading && !hasError"
+    class="d-flex justify-content-center"
+  >
+    <iframe
+      [src]="pdfUrl"
+      width="100%"
+      height="800px"
+      style="border: none"
+    ></iframe>
+  </div>
+</div>
